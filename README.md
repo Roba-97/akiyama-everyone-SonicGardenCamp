@@ -1,23 +1,14 @@
-# README
+# 秋山everyone ： 第8回SonicGardenCamp
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+2025/8/15～2025/9/5にかけて開催されたSonicGardenCampで作成したアプリです。
 
-Things you may want to cover:
+## アプリコンセプト
+ロバート秋山の[クリエータズファイル](https://creatorsfile.com/) に着想を受け開発しました。<br>
+クリエータズファイルに掲載されてそうな架空の人物をAIによって生成し、投稿できるSNSとして楽しめます。
 
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
+## 技術スタック
+- Rails 8
+- sqlite3
+- bootstrap5
+- devise（ユーザ認証）
+- ruby-openai（OpenAI API 接続）
