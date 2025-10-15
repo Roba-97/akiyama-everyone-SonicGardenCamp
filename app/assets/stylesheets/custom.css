@@ -1,0 +1,111 @@
+:root {
+  --bg-color: #2f2f2fea;
+  --theme-color: #e34234;
+  --accent-color: #77d9e4;
+}
+
+body {
+  font-family: "Yuji Syuku", serif;
+  font-weight: 400;
+  font-style: normal;
+  font-feature-settings: "palt" 1;
+  background-image: url(bg-image.jpg);
+}
+
+p {
+  margin: 0;
+}
+
+/*ヘッダー*/
+.header {
+  background-color: var(--bg-color);
+  border-bottom: 2px solid var(--theme-color);
+}
+
+.custom-logo {
+  color: var(--theme-color);
+  outline: none;
+}
+
+.nav-text {
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+/*フッター*/
+.footer {
+  background-color: var(--bg-color);
+  border-top: 2px solid var(--theme-color);
+}
+
+.youtube-icon {
+  color: #FF0000; /* YouTube レッド */
+}
+
+.twitter-icon {
+  color: #1DA1F2; /* Twitter ブルー */
+}
+
+.youtube-icon:hover,
+.twitter-icon:hover {
+  opacity: 0.7;   /* ホバー時に少し暗くなる演出 */
+}
+
+.yotube-link {
+  text-decoration: none;
+}
+
+/*バナー*/
+.banner {
+  position: relative;
+  background-color: #dcdcdc;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.banner-text {
+  margin: 0;
+  color: #333;
+  text-align: center;
+}
+
+.banner::before,
+.banner::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 20px; /* 巻物の端の太さ */
+  height: calc(100% + 10px);
+  background: #1f803a; /* 巻物っぽい色（薄茶） */
+  border-radius: 10px; /* 丸みをつけて巻物感 */
+}
+.banner::before {
+  left: 0;
+}
+.banner::after {
+  right: 0
+}
+
+.toggle-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 30px;
+  line-height: 1;
+  text-align: center;
+}
+
+#bannerLinks a {
+  font-weight: bold;
+}
+
+/*newページ用*/
+.detail-nav {
+  border: 2px solid var(--accent-color);
+}
+
+/* showページ用 */
+.akiyama-text p {
+  margin: 0;
+}
+

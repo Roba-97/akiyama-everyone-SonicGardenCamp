@@ -1,0 +1,47 @@
+<div class="container">
+  <%= render "shared/banner" %>
+  <div class="row">
+    <div class="col-md-6 mx-auto">
+      <%= form_with(model: @akiyama) do |f| %>
+      <%= f.label :name, "名前" %>
+      <%= f.text_field :name, class: 'form-control mb-3' %>
+
+      <%= f.label :job, "職業" %>
+      <%= f.text_field :job, class: 'form-control mb-3' %>
+
+      <%= f.label :age, "年齢" %>
+      <%= f.number_field :age, class: 'form-control mb-3', min: 0 %>
+
+      <%= f.label :gender, "性別" , class: "d-block" %>
+      <% Akiyama.gender.options.each do |text, value| %>
+      <div class='form-check form-check-inline mb-3'>
+        <%= f.radio_button :gender, value %>
+        <%= f.label :gender, text, value: value %>
+      </div>
+      <% end %>
+
+      <div class='mb-3'>
+        <%= f.label :gender, "詳細" %>
+        <%= f.text_area :detail, class: 'form-control', rows: 6 %>
+      </div>
+
+      <label>上手な入力の例(職業:満員電車乗りこなしコンサルタント)</label>
+      <div class="row mb-3 p-1 detail-nav">
+        <div class="col-md-4 d-flex align-self-center">
+          <%= image_tag  'sample.png', class: "img-fluid" %>
+        </div>
+        <div class="col-md-8">
+          <p class="p-2">
+            朝のラッシュアワーの駅のホームを背景に、ヨガの達人のようなしなやかなポーズで電車に乗り込もうとしている。服装はシワひとつない高級スーツ。<br>
+            表情は極めて冷静で、まるで難解なパズルを解いているかのような集中力を見せている。<br>
+            手にはストップウォッチと小さな手帳を持ち、車内の人の流れを分析している。
+          </p>
+        </div>
+      </div>
+
+      <%= f.submit "画像作成", class: "d-block w-100 btn btn-primary" %>
+      <% end %>
+    </div>
+  </div>
+</div>
+</div>

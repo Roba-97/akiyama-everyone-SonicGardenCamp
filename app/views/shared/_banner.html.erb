@@ -1,0 +1,34 @@
+<div class="row mb-3 p-3 banner">
+  <div class="fs-3 banner-text">
+    このアプリはロバート秋山竜二さんのクリエイターズファイルをリスペクトして作成したアプリです。
+    想像力を発揮して思い思いのクリエイターを作成してください。
+  </div>
+  <!-- プラスアイコンのボタン -->
+  <div class="row">
+    <div class="m-3 d-flex align-items-start align-self-center">
+      <button class="btn btn-light rounded-circle toggle-btn" type="button" data-bs-toggle="collapse" data-bs-target="#bannerLinks" aria-expanded="false" aria-controls="bannerLinks">
+        <i class="bi bi-plus d-block"></i>
+      </button>
+      <span class="d-block ms-2 pt-2">アクティビティを展開</span>
+    </div>
+  </div>
+  <!-- プラスボタン直下に出るリンク -->
+  <div class="row">
+    <div class="mx-3 mb-3 collapse" id="bannerLinks">
+      <div class="card card-body text-center">
+        <% if defined?(user_signed_in?) && user_signed_in? %>
+         <% unless controller_name == "users" && action_name == "show" %>
+           <%= link_to "マイページ", user_path(current_user), class: "d-block fs-4" %>
+         <%end%>
+        <% else %>
+          <% unless controller_name == "users" && action_name == "show" %>
+            <%= link_to "ログインしてマイページへ", new_user_session_path, class: "d-block fs-4" %>
+          <% end %>
+        <% end %>
+        <% unless  controller_name == "akiyamas" && action_name == "new" %>
+          <%= link_to "新しいAkiyamaを作成", new_akiyama_path, class: "d-block fs-4" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

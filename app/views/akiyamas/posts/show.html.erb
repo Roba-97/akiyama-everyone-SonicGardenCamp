@@ -1,0 +1,36 @@
+<div class="container">
+  <div class="row">
+    <div class="col-md-6 d-flex align-self-center">
+      <% if @post.akiyama && @post.akiyama.image.present? %>
+      <%= image_tag @post.akiyama.image, class: "img-fluid" %>
+      <% end %>
+    </div>
+    <div class="col-md-6">
+      <div class="d-flex flex-column h-100">
+        <p class="fs-3 text-body-secondary"><%= @post.akiyama.job%></p>
+        <p class="fs-1 fw-bold mb-4"><%= @post.akiyama.name%></p>
+        <div class="fs-5 flex-grow-1">
+          <p><%= @post.content%></p>
+        </div>
+        <%= render "akiyamas/posts/like_button", post: @post %>
+      </div>
+    </div>
+  </div>
+  <div class="row mt-5">
+    <%= form_with model: @comment, url: comment_akiyama_post_path(@post.akiyama, @post) do |f| %>
+
+    <%= f.label :content, "あなたのコメント", class: 'form-label' %>
+    <%= f.text_area :content, class: 'form-control mb-2' %>
+
+    <%= f.submit "コメント投稿", class: "btn btn-primary" %>
+    <% end %>
+  </div>
+  <div class="row mt-5">
+    <h2>コメント欄</h2>
+    <% if @comments.count > 0 %>
+    <%= render "akiyamas/posts/comment", collection: @comments %>
+    <% else %>
+    <p>コメント投稿の先陣を切りましょう</p>
+    <% end %>
+  </div>
+</div>

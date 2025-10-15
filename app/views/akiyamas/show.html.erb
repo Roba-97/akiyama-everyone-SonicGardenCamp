@@ -1,0 +1,32 @@
+<div class="container">
+  <div class="row">
+    <div class="text-start akiyama-text">
+      <p class="fs-2">No.<%= @akiyama.id %></p>
+      <p class="fs-2"><%= @akiyama.name %></p>
+      <p class="fs-2"><%= @akiyama.job %></p>
+      <p class="fs-4"><%= @akiyama.age %>歳 / <%= @akiyama.gender %></p>
+    </div>
+  </div>
+  <div class="row mt-4">
+    <% if @akiyama.image.attached? %>
+    <%= image_tag @akiyama.image, class: "img-fluid col-md-6 mx-auto" %>
+    <% else %>
+    <%= image_tag "no_image.png", class: "img-fluid col-md-6 mx-auto" %>
+    <% end %>
+  </div>
+  <div class="row mt-4">
+    <div class="d-flex flex-column flex-md-row justify-content-center">
+      <% if @akiyama.post.present? %>
+      <%= link_to "ポストを閲覧する", akiyama_post_path(@akiyama, @akiyama.post), class: "px-3 btn btn-primary" %>
+      <% else %>
+      <%= link_to "ポストを作成する", new_akiyama_post_path(@akiyama), class: "px-3 btn btn-primary" %>
+      <% end %>
+      <div class="m-3"></div>
+      <% if @akiyama.image.attached? %>
+      <%= link_to "ダウンロード", rails_blob_path(@akiyama.image, disposition: "attachment"), class: "px-3 btn btn-primary"%>
+      <% end %>
+      <div class="m-3"></div>
+      <%= link_to "マイページへ", user_path(current_user), class: "px-3 btn btn-primary" %>
+    </div>
+  </div>
+</div>

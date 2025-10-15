@@ -1,0 +1,2 @@
+module AkiyamasHelper
+end

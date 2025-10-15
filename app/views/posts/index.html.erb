@@ -1,0 +1,21 @@
+<div class="container">
+  <%= render "shared/banner" %>
+  <h2 class="mt-5">出会いが君を待っている</h2>
+  <div class="row mt-3">
+    <%= will_paginate @posts %>
+    <% @posts.each do |post| %>
+    <div class="col-lg-3 col-md-6 mb-4">
+      <div class="card h-100">
+        <%= link_to akiyama_post_path(post.akiyama, post), class: "card-body" do %>
+        <% if post.akiyama && post.akiyama.image.present? %>
+          <%= image_tag url_for(post.akiyama.image), class: "card-img-top" %>
+        <% end %>
+        <p class="card-subtitle mt-2"><%= post.akiyama.job %></p>
+        <p class="card-title"><%= post.akiyama.name %></p>
+        <% end %>
+      </div>
+    </div>
+    <% end %>
+  </div>
+  <%= will_paginate @posts %>
+</div>

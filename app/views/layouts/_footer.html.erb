@@ -1,0 +1,26 @@
+<footer class="text-light mt-5 py-3 footer">
+  <div class="container text-center">
+    <h5 class="mb-3">Creators File</h5>
+    <p class="mb-3">芸人・秋山竜二が扮する「架空の人物たち」の世界</p>
+    <div class="mb-2">
+      <!-- 公式サイトボタン -->
+      <%= link_to "公式サイトはこちら",
+                  "https://creatorsfile.com/creators/",
+                  target: "_blank", rel: "noopener",
+                  class: "btn btn-outline-light mb-2" %>
+    </div>
+
+    <!-- 👇 アイコンリンク -->
+    <div class="mb-3">
+      <%= link_to "https://www.youtube.com/channel/UCJk8dZsM8SIGzIBJ-rDcB3Q",
+                target: "_blank", rel: "noopener", class: "me-3 yotube-link"  do %>
+      <i class="fa-brands fa-youtube fa-2x youtube-icon"></i>
+      <% end %>
+      <%= link_to "https://x.com/creatorsfile/",
+                target: "_blank", rel: "noopener" do %>
+      <i class="fa-brands fa-x-twitter fa-2x twitter-icon"></i>
+      <% end %>
+    </div>
+    <p class="mt-3 mb-0">&copy; 2025 AkiyamaEveryone</p>
+  </div>
+</footer>

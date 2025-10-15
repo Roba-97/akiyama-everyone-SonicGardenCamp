@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+kamal app exec 'bin/rails db:seed'

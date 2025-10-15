@@ -1,0 +1,9 @@
+<ol class="list-unstyled">
+  <% @comments.each do |comment| %>
+  <li class="card mb-1">
+    <div class="card-body">
+      <p class="card-text"><%= comment.content %></p>
+    </div>
+  </li>
+  <% end %>
+</ol>

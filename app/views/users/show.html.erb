@@ -1,0 +1,50 @@
+<div class="container">
+  <div class="row">
+    <%= render "shared/banner", user: @user %>
+    <h2 class="mt-4 mb-2"><%= current_user.name %>さんの記録</h2>
+  </div>
+  <hr class="border-2 border-dark">
+  <h3 class="mb-3">作成した秋山</h3>
+  <div class="row">
+    <% if @akiyamas.count > 0 %>
+    <% @akiyamas.each do |akiyama| %>
+    <div class="col-lg-3 col-md-6 mb-4">
+      <%= link_to akiyama_path(akiyama) do %>
+      <div class="card h-100">
+        <div class="card-body">
+          <% if akiyama.image.present? %>
+          <%= image_tag akiyama.image, class: "card-img-top" %>
+          <% end %>
+          <p class="card-subtitle mt-2"><%= akiyama.job %></p>
+          <p class="card-title"><%= akiyama.name %></p>
+        </div>
+      </div>
+      <% end %>
+    </div>
+    <% end %>
+    <% else %>
+    <p>まだ作成した秋山がありません</p>
+    <% end %>
+  </div>
+  <hr class="border-2 border-dark">
+  <h3 class="mb-3">お気に入り登録した秋山</h3>
+  <div class="row">
+    <% if @liked_posts.count > 0 %>
+    <% @liked_posts.each do |post| %>
+    <div class="col-lg-3 col-md-6 mb-4">
+      <%= link_to akiyama_path(post.akiyama) do %>
+      <div class="card h-100">
+        <div class="card-body">
+          <%= image_tag post.akiyama.image, class: "card-img-top" %>
+          <p class="card-subtitle mt-2"><%= post.akiyama.job %></p>
+          <p class="card-title"><%= post.akiyama.name %></p>
+        </div>
+      </div>
+      <% end %>
+    </div>
+    <% end %>
+    <% else %>
+    <p>まだお気に入り登録がありません</p>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<div class="container">
+  <div class="row">
+    <div class="col-md-6">
+      <%= image_tag @akiyama.image, class: "img-fluid" %>
+    </div>
+    <div class="col-md-6">
+      <p class="fs-3 text-body-secondary"><%= @akiyama.job%></p>
+      <p class="fs-1 fw-bold mb-5"><%= @akiyama.name%></p>
+      <p class="d-block">参考：画像作成での入力文</p>
+      <div class="mb-3 p-1 detail-nav">
+        <p class><%= @akiyama.detail%></p>
+      </div>
+      <%= form_with model: [ @akiyama, @posts ] do |f| %>
+
+      <%= f.label :content, "投稿内容", class: 'form-label' %>
+      <%= f.text_area :content, class: 'form-control mb-2', rows: 6 %>
+
+      <%= f.submit "投稿作成", class: "btn btn-primary" %>
+      <% end %>
+    </div>
+  </div>
+</div>
